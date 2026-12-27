@@ -30,6 +30,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.component.CustomData;
 import net.pixeldreamstudios.attributepanel.compat.CuriosCompat;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 import net.pixeldreamstudios.attributepanel.compat.TrinketsCompat;
 import net.pixeldreamstudios.attributepanel.config.AttributesPanelConfig;
 import org.lwjgl.glfw.GLFW;
@@ -610,7 +611,7 @@ public class AttributePanelDrawable implements Renderable, GuiEventListener, Nar
                     }
                 }
 
-                if (rawId.getNamespace().equals("puffish_skills")) {
+                if (SkillTreeCompat.isSkillTreeModifier(rawId)) {
                     hasPuffish = true;
                     switch (mod.operation()) {
                         case ADD_VALUE -> puffFlat += mod.amount();

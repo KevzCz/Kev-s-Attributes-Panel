@@ -21,6 +21,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.pixeldreamstudios.attributepanel.compat.TrinketsCompat;
 import net.pixeldreamstudios.attributepanel.network.NetworkManager;
 import net.pixeldreamstudios.attributepanel.network.payload.RequestAttributeSnapshotPayload;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 
 import java.util.*;
 @Environment(EnvType.CLIENT)
@@ -200,10 +201,13 @@ public class AttributeSnapshotCommandImpl {
             }
         }
 
+        if (SkillTreeCompat.isSkillTreeModifier(modId)) {
+            return "Puffish Skills";
+        }
+
         return switch (namespace) {
             case "minecraft" -> "Vanilla";
             case "tiered" -> "Tiered Item";
-            case "puffish_skills" -> "Puffish Skills";
             case "rpg-systems" -> "RPG Systems";
             case "reskillable" -> "Reskillable";
             case "dungeon_difficulty" -> "Dungeon Difficulty";

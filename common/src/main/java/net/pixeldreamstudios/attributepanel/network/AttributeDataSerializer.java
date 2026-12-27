@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 
 public class AttributeDataSerializer {
     public static CompoundTag serialize(Player player) {
@@ -38,7 +39,7 @@ public class AttributeDataSerializer {
 
                 modTag.putString("Id", mod.id().toString());
                 modTag.putDouble("Value", mod.amount());
-                modTag.putString("Source", guessSource(mod.id().getNamespace()));
+                modTag.putString("Source", guessSource(mod.id()));
 
                 switch (mod.operation()) {
                     case ADD_VALUE -> flat.add(modTag);
@@ -79,14 +80,16 @@ public class AttributeDataSerializer {
         return root;
     }
 
-    private static String guessSource(String namespace) {
-        return switch (namespace) {
+    private static String guessSource(ResourceLocation id) {
+        if (SkillTreeCompat.isSkillTreeModifier(id)) {
+            return "Puffish Skill";
+        }
+        return switch (id.getNamespace()) {
             case "trinkets" -> "Trinket";
             case "accessories" -> "Accessories";
-            case "puffish_skills" -> "Puffish Skill";
             case "tiered" -> "Tiered Item";
             case "minecraft" -> "Vanilla";
-            default -> "Mod: " + namespace;
+            default -> "Mod: " + id.getNamespace();
         };
     }
 }

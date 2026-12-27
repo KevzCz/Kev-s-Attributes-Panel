@@ -22,6 +22,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.pixeldreamstudios.attributepanel.compat.CuriosCompat;
 import net.pixeldreamstudios.attributepanel.network.NetworkManager;
 import net.pixeldreamstudios.attributepanel.network.payload.RequestAttributeSnapshotPayload;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 
 import java.util.*;
 
@@ -212,10 +213,13 @@ public class AttributeSnapshotCommandImpl {
             }
         }
 
+        if (SkillTreeCompat.isSkillTreeModifier(modId)) {
+            return "Puffish Skills";
+        }
+
         return switch (namespace) {
             case "minecraft" -> "Vanilla";
             case "tiered" -> "Tiered Item";
-            case "puffish_skills" -> "Puffish Skills";
             case "rpg-systems" -> "RPG Systems";
             case "reskillable" -> "Reskillable";
             case "dungeon_difficulty" -> "Dungeon Difficulty";
