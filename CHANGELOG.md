@@ -1,5 +1,3 @@
-Added an optional Effects Header (Disabled by Default)
+Fixes an issue with Skill Trees (RPG Series) that doesnt show correctly inside the Puffish compat
 
-This would also come with a compat with EMIffect mod!
-
-Fixes searchbar not typeable in creative mode
+For 1.21.11 / 1.20.1: ported up or down some features

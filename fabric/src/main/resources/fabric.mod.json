@@ -34,7 +34,8 @@
     ]
   },
   "mixins": [
-    "kevs_attributes_panel.mixins.json"
+    "kevs_attributes_panel.mixins.json",
+    "kevs_attributes_panel-fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.15.0",

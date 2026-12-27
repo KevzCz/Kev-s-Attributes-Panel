@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 import net.pixeldreamstudios.attributepanel.util.ModifierIds;
 import net.pixeldreamstudios.attributepanel.compat.CuriosCompat;
 import net.pixeldreamstudios.attributepanel.network.NetworkManager;
@@ -214,10 +215,13 @@ public class AttributeSnapshotCommandImpl {
             }
         }
 
+        if (SkillTreeCompat.isSkillTreeModifier(modId)) {
+            return "Puffish Skills";
+        }
+
         return switch (namespace) {
             case "minecraft" -> "Vanilla";
             case "tiered" -> "Tiered Item";
-            case "puffish_skills" -> "Puffish Skills";
             case "rpg-systems" -> "RPG Systems";
             case "reskillable" -> "Reskillable";
             case "dungeon_difficulty" -> "Dungeon Difficulty";

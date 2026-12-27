@@ -27,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.pixeldreamstudios.attributepanel.compat.CuriosCompat;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 import net.pixeldreamstudios.attributepanel.compat.TrinketsCompat;
 import net.pixeldreamstudios.attributepanel.util.ModifierIds;
 import net.pixeldreamstudios.attributepanel.config.AttributesPanelConfig;
@@ -248,7 +249,7 @@ public class AttributePanelDrawable implements Renderable, GuiEventListener, Nar
 
             if (tex != null) {
                 final int texSize = 12;
-                context.blit(tex, drawX, lineY, 0, 0, texSize, texSize, texSize, texSize);
+                AnimatedTextures.blit(context, tex, drawX, lineY, texSize, texSize);
                 iconOffset = 18;
             } else if (!icon.isEmpty()) {
                 pose.pushPose();
@@ -312,7 +313,7 @@ public class AttributePanelDrawable implements Renderable, GuiEventListener, Nar
             if (tex != null) {
                 final int texSize = 12;
                 context.fill(drawX - 1, lineY - 1, drawX + texSize + 1, lineY + texSize + 1, 0x30FFD700);
-                context.blit(tex, drawX, lineY, 0, 0, texSize, texSize, texSize, texSize);
+                AnimatedTextures.blit(context, tex, drawX, lineY, texSize, texSize);
                 iconOffset = 18;
             } else if (!icon.isEmpty()) {
                 context.fill(drawX - 1, lineY - 1, drawX + 15, lineY + 15, 0x20FFAA00);
@@ -415,7 +416,7 @@ public class AttributePanelDrawable implements Renderable, GuiEventListener, Nar
                 }
             }
 
-            
+
             if (attrId != null && AttributesPanelConfig.INSTANCE.enableSmoothValueTransition) {
                 Double lastValue = lastKnownValues.get(attrId);
                 if (lastValue != null && Math.abs(lastValue - rawValue) > 0.001) {
@@ -558,7 +559,7 @@ public class AttributePanelDrawable implements Renderable, GuiEventListener, Nar
                     }
                 }
 
-                if (rawId.getNamespace().equals("puffish_skills")) {
+                if (SkillTreeCompat.isSkillTreeModifier(rawId)) {
                     hasPuffish = true;
                     switch (mod.getOperation()) {
                         case ADDITION -> puffFlat += mod.getAmount();

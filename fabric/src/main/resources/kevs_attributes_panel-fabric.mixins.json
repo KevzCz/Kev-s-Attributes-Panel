@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.pixeldreamstudios.attributepanel.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "mixins": [
+    "AttributePowerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
