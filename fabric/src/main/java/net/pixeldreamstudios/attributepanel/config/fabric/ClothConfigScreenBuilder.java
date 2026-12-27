@@ -81,7 +81,7 @@ public class ClothConfigScreenBuilder {
                 eb.startEnumSelector(Component.translatable("config.attributepanel.gui_style"),
                                 AttributesPanelConfig.GuiStyle.class,
                                 AttributesPanelConfig.INSTANCE.guiStyle)
-                        .setDefaultValue(AttributesPanelConfig.GuiStyle.BOOK)
+                        .setDefaultValue(AttributesPanelConfig.GuiStyle.COMPACT)
                         .setTooltip(Component.translatable("config.attributepanel.gui_style.tooltip"))
                         .setSaveConsumer(v -> AttributesPanelConfig.INSTANCE.guiStyle = v)
                         .build();

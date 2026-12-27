@@ -45,6 +45,7 @@ import net.pixeldreamstudios.attributepanel.compat.CuriosCompat;
 import net.pixeldreamstudios.attributepanel.compat.EmiCompat;
 import net.pixeldreamstudios.attributepanel.compat.IconLeadingCompat;
 import net.pixeldreamstudios.attributepanel.compat.OriginsCompat;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 import net.pixeldreamstudios.attributepanel.compat.TieredMoreCompat;
 import net.pixeldreamstudios.attributepanel.compat.TrinketsCompat;
 import net.pixeldreamstudios.attributepanel.config.AttributesPanelConfig;
@@ -848,7 +849,7 @@ public class CompactAttributePanelDrawable implements Renderable, GuiEventListen
                     }
                 }
 
-                if (rawId.getNamespace().equals("puffish_skills")) {
+                if (SkillTreeCompat.isSkillTreeModifier(rawId)) {
                     hasPuffish = true;
                     switch (mod.operation()) {
                         case ADD_VALUE -> puffFlat += mod.amount();

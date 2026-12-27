@@ -29,6 +29,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.pixeldreamstudios.attributepanel.compat.CuriosCompat;
 import net.pixeldreamstudios.attributepanel.compat.IconLeadingCompat;
+import net.pixeldreamstudios.attributepanel.compat.SkillTreeCompat;
 import net.pixeldreamstudios.attributepanel.compat.TrinketsCompat;
 import net.spell_engine.api.item.set.EquipmentSet;
 import org.lwjgl.glfw.GLFW;
@@ -301,7 +302,7 @@ class BookAttributePanelDrawable {
                     }
                 }
 
-                if (rawId.getNamespace().equals("puffish_skills")) {
+                if (SkillTreeCompat.isSkillTreeModifier(rawId)) {
                     hasPuffish = true;
                     switch (mod.operation()) {
                         case ADD_VALUE -> puffFlat += mod.amount();
